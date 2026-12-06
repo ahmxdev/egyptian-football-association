@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Models\Club;
 use Illuminate\Http\Request;
 use App\Models\Coach;
@@ -21,9 +20,7 @@ class CoachController extends Controller
      */
     public function create()
     {
-    
-        $coach = new Coach();
-        return view('coaches.create',compact('coach'));
+        return view('coaches.create');
 
     }
 
@@ -32,10 +29,13 @@ class CoachController extends Controller
      */
     public function store(Request $request)
     {
-      $coach =Coach::create([
-        'name'=>$request->name,
-        'age'=> $request->age
-      ]);
+     
+      $data = $request->validate([
+    'name' => 'required|string|max:255',
+    'age' => 'required|integer|min:1',
+           ]);
+
+        Coach::create($data);
 
       return redirect()->route('coaches.index');
 
@@ -66,11 +66,14 @@ class CoachController extends Controller
     public function update(Request $request, string $id)
     {
         $coach = Coach::findOrFail($id);
-        $coach->update(
-            ['nmae'=>$request->name,
-            'age'=>$request->age
-            ]
-        );
+ $data = $request->validate([
+    'name' => 'required|string|max:255',
+    'age' => 'required|integer|min:1',
+         ]);
+
+$coach->update($data);
+
+
         return redirect()->route('coaches.index');
     }
 
