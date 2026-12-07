@@ -15,6 +15,9 @@
     <div class="mb-3">
         <strong>Name:</strong> {{ $club->name }}
     </div>
+    <div class="mb-3">
+        <strong>Coach:</strong> {{ $club->coach?->name ?? 'No Coach Assigned' }}
+    </div>
     <a href="{{ route('clubs.edit', $club) }}" class="btn btn-warning">Edit</a>
     <a href="{{ route('clubs.index') }}" class="btn btn-secondary">Back</a>
 </div>
