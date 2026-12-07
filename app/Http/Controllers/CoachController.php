@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Storage;
 
 use App\Models\Club;
 use Illuminate\Http\Request;
@@ -47,7 +48,7 @@ class CoachController extends Controller
 
         Coach::create($data);
 
-      return redirect()->route('coaches.index');
+      return redirect()->route('coaches.index')->with('success', 'Coach created successfully.');
 
     }
 
@@ -89,21 +90,37 @@ class CoachController extends Controller
 ]);
 
 if ($request->hasFile('cv')) {
+   if ($coach->cv) {
+        Storage::disk('public')->delete($coach->cv);
+    }
+
     $data['cv'] = $request->file('cv')->store('cvs', 'public');
 }
 
 $coach->update($data);
- return redirect()->route('coaches.index');
+ return redirect()->route('coaches.index')->with('success', 'Coach updated successfully.');
 
     }
 
     /**
      * Remove the specified resource from storage.
      */
+  
+
     public function destroy(string $id)
     {
-       $coach = Coach::findOrFail($id);
-       $coach->delete();
-       return redirect()->route('coaches.index');
+        $coach = Coach::findOrFail($id);
+
+        if ($coach->cv && Storage::disk('public')->exists($coach->cv)) {
+            Storage::disk('public')->delete($coach->cv);
+        }
+
+        $coach->delete();
+
+        return redirect()->route('coaches.index')->with('success', 'Coach deleted successfully.');
     }
+
+
+
+
 }

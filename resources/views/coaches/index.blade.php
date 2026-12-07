@@ -11,10 +11,19 @@
 
 <div class="container mt-4">
 
+
+
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="mb-0">Coaches</h2>
         <a href="{{ route('coaches.create') }}" class="btn btn-primary">Add Coach</a>
     </div>
+
+      @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
 
     <div class="table-responsive">
         <table class="table table-striped table-hover table-bordered align-middle">
@@ -83,6 +92,8 @@
     </div>
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
