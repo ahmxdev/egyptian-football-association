@@ -1,83 +1,88 @@
-<!DOCTYPE html>  <html lang="en">  
-<head>  
-    <meta charset="UTF-8">  
-    <meta name="viewport" content="width=device-width, initial-scale=1">  <title>Coaches</title>  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coaches</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
 
-</head>  
-<body>  <div class="container mt-4">  <h2 class="mb-4">Coaches</h2>  
+<div class="container mt-4">
 
-<div class="table-responsive">  
-    <table class="table table-striped table-hover table-bordered align-middle">  
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Coaches</h2>
+        <a href="{{ route('coaches.create') }}" class="btn btn-primary">Add Coach</a>
+    </div>
 
-        <thead class="table-dark">  
-            <tr>  
-                <th>Id</th>  
-                <th>Name</th>  
-                <th>Age</th>  
-                <th>Club_Id</th>  
-                <th>CV</th>  
-                <th>Actions</th>  
-            </tr>  
-        </thead>  
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered align-middle">
 
-        <tbody>  
-            @forelse ($coaches as $coach)  
-                <tr>  
-                    <td>{{ $coach->id }}</td>  
-                    <td>  
-                        <a href="{{ route('coaches.show', $coach->id) }}">  
-                          {{ $coach->name }}  
-                         </a>  
-                    </td>  
-                      
-                    <td>{{ $coach->age }}</td>  
-                    <td>{{$coach->club_id}}</td>  
-                    <td>  
-                        @if ($coach->cv)  
-                            <a href="{{ asset('storage/' . $coach->cv) }}"  
-                               target="_blank"  
-                               class="btn btn-sm btn-info">  
-                                View CV  
-                            </a>  
-                        @else  
-                            <span class="text-muted">No CV</span>  
-                        @endif  
-                    </td>  
-            <td>  
-<a href="{{ route('coaches.edit', $coach->id) }}"  
-   class="btn btn-sm btn-warning">  
-    Edit  
-</a>  
+            <thead class="table-dark">
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Club</th>
+                    <th>CV</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-<form action="{{ route('coaches.destroy', $coach->id) }}"  
-      method="POST"  
-      class="d-inline">  
+            <tbody>
+                @forelse ($coaches as $coach)
+                    <tr>
+                        <td>{{ $coach->id }}</td>
+                        <td>
+                            <a href="{{ route('coaches.show', $coach->id) }}">
+                                {{ $coach->name }}
+                            </a>
+                        </td>
+                        <td>{{ $coach->age }}</td>
+                        <td>{{ $coach->club?->name ?? '-' }}</td>
+                        <td>
+                            @if ($coach->cv)
+                                <a href="{{ asset('storage/' . $coach->cv) }}"
+                                   target="_blank"
+                                   class="btn btn-sm btn-info">
+                                    View CV
+                                </a>
+                            @else
+                                <span class="text-muted">No CV</span>
+                            @endif
+                        </td>
+                        <td>
+                            <a href="{{ route('coaches.edit', $coach->id) }}"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
 
-    @csrf  
-    @method('DELETE')  
+                            <form action="{{ route('coaches.destroy', $coach->id) }}"
+                                  method="POST"
+                                  class="d-inline">
+                                @csrf
+                                @method('DELETE')
 
-           <button type="submit" class="btn btn-sm btn-danger">  
-               Delete  
-             </button>  
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No coaches found.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
 
-            </form>
+        </table>
+    </div>
 
-        </td>  
-                    </tr>  
-                @empty  
-                    <tr>  
-                        <td colspan="6" class="text-center">  
-                            No coaches found.  
-                        </td>  
-                    </tr>  
-                @endforelse  
-            </tbody> 
-         </table>  
 </div>
 
-</div> 
-
- </body>  
+</body>
 </html>

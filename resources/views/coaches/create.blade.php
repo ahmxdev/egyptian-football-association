@@ -17,12 +17,14 @@
 
         <div class="mb-3">
             <label class="form-label">Name</label>
-            <input type="text" name="name" class="form-control">
+            <input type="text" name="name" class="form-control"
+                   value="{{ old('name') }}">
         </div>
 
         <div class="mb-3">
             <label class="form-label">Age</label>
-            <input type="number" name="age" class="form-control">
+            <input type="number" name="age" class="form-control"
+                   value="{{ old('age') }}">
         </div>
 
         <div class="mb-3">
@@ -30,7 +32,7 @@
             <select name="club_id" class="form-select">
                 <option value="">Choose Club</option>
                 @foreach ($clubs as $club)
-                    <option value="{{ $club->id }}">
+                    <option value="{{ $club->id }}" {{ old('club_id') == $club->id ? 'selected' : '' }}>
                         {{ $club->name }}
                     </option>
                 @endforeach
