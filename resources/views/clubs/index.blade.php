@@ -22,6 +22,7 @@
             <tr>
                 <th>#</th>
                 <th>Name</th>
+                <th>Coach</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -30,6 +31,7 @@
                 <tr>
                     <td>{{ $club->id }}</td>
                     <td>{{ $club->name }}</td>
+                    <td>{{ $club->coach?->name ?? 'No Coach Assigned' }}</td>
                     <td class="text-nowrap">
                         <a href="{{ route('clubs.show', $club) }}" class="btn btn-info btn-sm">View</a>
                         <a href="{{ route('clubs.edit', $club) }}" class="btn btn-warning btn-sm">Edit</a>
@@ -41,7 +43,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="3" class="text-center">No clubs found.</td></tr>
+                <tr><td colspan="4" class="text-center">No clubs found.</td></tr>
             @endforelse
         </tbody>
     </table>

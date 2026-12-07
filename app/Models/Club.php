@@ -7,4 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Club extends Model
 {
     protected $fillable = ['name'];
+
+    public function coach(){
+
+    return $this->hasOne(Coach::class);
+    }
 }
