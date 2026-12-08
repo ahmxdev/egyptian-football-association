@@ -12,4 +12,9 @@ class Club extends Model
 
     return $this->hasOne(Coach::class);
     }
+
+    public function players(){
+
+    return $this->hasMany(Player::class);
+    }
 }
