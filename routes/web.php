@@ -3,11 +3,18 @@
 use App\Http\Controllers\CoachController;
 use App\Http\Controllers\ClubController;
 use App\Http\Controllers\PlayerController;
+use App\Models\Club;
+use App\Models\Coach;
+use App\Models\Player;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('dashboard', [
+        'clubCount' => Club::count(),
+        'playerCount' => Player::count(),
+        'coachCount' => Coach::count(),
+    ]);
+})->name('dashboard');
 
 Route::resource('coaches', CoachController::class);
 Route::resource('clubs', ClubController::class);
