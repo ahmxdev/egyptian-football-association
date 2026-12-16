@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\CoachController;
 use App\Http\Controllers\ClubController;
+use App\Http\Controllers\CoachController;
+use App\Http\Controllers\MatchController;
 use App\Http\Controllers\PlayerController;
 use App\Models\Club;
 use App\Models\Coach;
@@ -18,4 +19,5 @@ Route::get('/', function () {
 
 Route::resource('coaches', CoachController::class);
 Route::resource('clubs', ClubController::class);
-Route::resource('players',PlayerController::class);
+Route::resource('players', PlayerController::class);
+Route::resource('matches', MatchController::class);
