@@ -1,14 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Edit Coach</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+﻿@extends('layouts.app')
 
-<div class="container mt-4">
+@section('title', 'Coaches | Egyptian Football Association')
+
+@section('content')
+<div class="container-fluid p-0">
 
     <h2 class="mb-4">Edit Coach</h2>
 
@@ -52,6 +47,4 @@
     </form>
 
 </div>
-
-</body>
-</html>
+@endsection
