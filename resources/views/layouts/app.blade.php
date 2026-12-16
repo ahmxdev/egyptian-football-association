@@ -59,6 +59,11 @@
             <a class="nav-link {{ request()->routeIs('coaches.*') ? 'active' : '' }}" href="{{ route('coaches.index') }}">
                 <span class="nav-icon" aria-hidden="true">▣</span> Coaches
             </a>
+
+            
+        <a class="nav-link {{ request()->routeIs('matches.*') ? 'active' : '' }}" href="{{ route('matches.index') }}">
+                <span class="nav-icon" aria-hidden="true">⚔</span> Matches
+        </a>
         </nav>
     </aside>
 
